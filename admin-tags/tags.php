@@ -1,6 +1,7 @@
 <?php 
 require "./../database.php";
 require "./tags-affichage.php";
+require "./tags-suppression.php";
 
 
 ?>
@@ -88,19 +89,7 @@ require "./tags-affichage.php";
                         </thead>
                         <tbody>
                             <!-- Ligne d'exemple : à répéter pour chaque tag -->
-                            <tr>
-                                <td class="fg-2">1</td>
-                                <td class="fw-semibold">Nouveau</td>
-                                <td>
-                                    <div class="d-flex justify-content-end gap-2">
-                                        <a class="btn-outline btn-sm theme-primary" href="tags.php?id=1">Modifier</a>
-                                        <form method="post">
-                                            <input type="hidden" name="id" value="1">
-                                            <button class="btn-outline btn-sm theme-danger" type="submit" name="supprimer">Supprimer</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
+                            <?php  afficherTags($conn) ?>
                             <!-- Fin de la ligne d'exemple -->
                         </tbody>
                     </table>
